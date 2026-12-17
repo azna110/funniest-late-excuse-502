@@ -1,28 +1,20 @@
-"""One-line funniest excuse for being late (make.fun entry #502).
-
-Writes a single original excuse, at most 140 characters, to
-/output/entry.txt. Pure standard library, no input required.
-"""
+"""Funniest one-line excuse for being late (blind entry #502)."""
 
 import os
 
 ENTRY = (
-    "Maaf telat — bus yang selalu terlambat akhirnya datang tepat waktu, "
-    "sementara aku masih di rumah melatih kesabaran untuk menunggunya."
+    "Sorry I'm late — my GPS rerouted me through my childhood trauma, "
+    "and every exit just said 'we need to talk.'"
 )
-
-OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    text = " ".join(ENTRY.split())
-    if not 1 <= len(text) <= 140:
-        raise ValueError(f"entry must be 1-140 characters, got {len(text)}")
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(text + "\n")
-    print(text)
-    print(len(text))
+    assert 1 <= len(ENTRY) <= 140, f"entry length {len(ENTRY)} out of gate"
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
+    print(ENTRY)
+    print(f"({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
